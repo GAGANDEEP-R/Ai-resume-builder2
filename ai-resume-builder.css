@@ -1,0 +1,966 @@
+/* AI Resume Builder - Application Styles */
+
+:root {
+    /* ——— Palette ——— */
+    --kn-bg: #F7F6F3;
+    /* Off-white */
+    --kn-surface: #FFFFFF;
+    /* Pure white */
+    --kn-text: #111111;
+    /* Almost black */
+    --kn-accent: #8B0000;
+    /* Deep Red */
+
+    /* ——— Spacing Scale ——— */
+    --sp-1: 8px;
+    --sp-2: 16px;
+    --sp-3: 24px;
+    --sp-5: 40px;
+    --sp-8: 64px;
+
+    /* ——— Typography ——— */
+    --font-serif: 'Georgia', serif;
+    --font-sans: system-ui, -apple-system, sans-serif;
+}
+
+/* ——— Global Reset ——— */
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: var(--font-sans);
+    background-color: var(--kn-bg);
+    color: var(--kn-text);
+    line-height: 1.5;
+}
+
+.kn-app {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+/* ——— Navigation ——— */
+.kn-nav {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 var(--sp-3);
+    height: 64px;
+    background: var(--kn-surface);
+    border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+}
+
+.kn-nav__brand {
+    font-family: var(--font-serif);
+    font-weight: 600;
+    font-size: 1.25rem;
+    color: var(--kn-text);
+}
+
+.kn-nav__links {
+    display: flex;
+    gap: var(--sp-3);
+}
+
+.kn-nav__link {
+    text-decoration: none;
+    color: var(--kn-text);
+    font-weight: 500;
+    opacity: 0.7;
+    transition: opacity 0.2s;
+    font-size: 0.95rem;
+}
+
+.kn-nav__link:hover,
+.kn-nav__link--active {
+    opacity: 1;
+    color: var(--kn-accent);
+}
+
+/* ——— Main Layout ——— */
+.kn-main {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+}
+
+.kn-page {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+}
+
+.kn-page[hidden] {
+    display: none !important;
+}
+
+/* ——— Home / Landing ——— */
+.kn-page--landing {
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: var(--sp-8) var(--sp-3);
+}
+
+.kn-hero__headline {
+    font-family: var(--font-serif);
+    font-size: 3rem;
+    margin: 0 0 var(--sp-2);
+    color: var(--kn-text);
+    line-height: 1.1;
+}
+
+.kn-hero__subtext {
+    font-size: 1.25rem;
+    color: var(--kn-text);
+    opacity: 0.7;
+    max-width: 600px;
+    margin: 0 auto var(--sp-5);
+}
+
+/* ——— Builder Layout ——— */
+.kn-builder-grid {
+    display: flex;
+    flex: 1;
+    height: calc(100vh - 64px);
+    /* Full height minus header */
+    overflow: hidden;
+}
+
+.kn-builder-form {
+    flex: 1;
+    background: var(--kn-bg);
+    padding: var(--sp-5);
+    overflow-y: auto;
+    border-right: 1px solid rgba(0, 0, 0, 0.05);
+    min-width: 320px;
+}
+
+.kn-builder-preview {
+    flex: 1;
+    background: #E5E5E5;
+    /* Darker bg for contrast with white sheet */
+    padding: var(--sp-5);
+    overflow-y: auto;
+    display: flex;
+    justify-content: center;
+    /* align-items: flex-start; */
+}
+
+/* ——— Form Elements ——— */
+.kn-section {
+    margin-bottom: var(--sp-5);
+    background: var(--kn-surface);
+    padding: var(--sp-3);
+    border-radius: 4px;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+}
+
+.kn-section-header,
+.kn-builder-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: var(--sp-2);
+}
+
+.kn-heading-2 {
+    font-family: var(--font-serif);
+    font-size: 1.5rem;
+    margin: 0;
+    font-weight: 600;
+}
+
+.kn-heading-3 {
+    font-family: var(--font-serif);
+    font-size: 1.1rem;
+    margin: 0 0 var(--sp-2);
+    color: var(--kn-accent);
+    font-weight: 600;
+}
+
+.kn-form-row {
+    display: flex;
+    gap: var(--sp-2);
+    margin-bottom: var(--sp-2);
+}
+
+.kn-input,
+.kn-textarea {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid rgba(0, 0, 0, 0.1);
+    border-radius: 4px;
+    font-family: var(--font-sans);
+    font-size: 0.95rem;
+}
+
+.kn-input:focus,
+.kn-textarea:focus {
+    outline: 1px solid var(--kn-accent);
+    border-color: var(--kn-accent);
+}
+
+.kn-dynamic-item {
+    border-top: 1px solid #eee;
+    padding-top: var(--sp-2);
+    margin-top: var(--sp-2);
+}
+
+
+/* ——— ATS Score (Circular) ——— */
+.kn-ats-panel {
+    background: var(--kn-surface);
+    padding: var(--sp-5);
+    border-radius: 8px;
+    margin-bottom: var(--sp-5);
+    border: 1px solid rgba(0, 0, 0, 0.05);
+}
+
+.kn-ats-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: var(--sp-3);
+    border-bottom: 1px solid #eee;
+    padding-bottom: 10px;
+}
+
+.kn-ats-status {
+    font-weight: 600;
+    font-size: 1rem;
+    padding: 4px 12px;
+    border-radius: 20px;
+    background: #f0f0f0;
+    color: #666;
+}
+
+.kn-ats-status.text-red {
+    background: #ffebee;
+    color: #c62828;
+}
+
+.kn-ats-status.text-amber {
+    background: #fff8e1;
+    color: #f57c00;
+}
+
+.kn-ats-status.text-green {
+    background: #e8f5e9;
+    color: #2e7d32;
+}
+
+.kn-ats-grid {
+    display: flex;
+    gap: var(--sp-5);
+    align-items: center;
+}
+
+/* Circular Chart */
+.kn-ats-chart {
+    flex: 0 0 120px;
+    display: flex;
+    justify-content: center;
+}
+
+.kn-circular-progress {
+    width: 120px;
+    height: 120px;
+    border-radius: 50%;
+    /* Default gray, dynamic JS will override background */
+    background: conic-gradient(#eee 0deg, #eee 360deg);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+}
+
+.kn-circle-inner {
+    width: 90px;
+    height: 90px;
+    background: white;
+    border-radius: 50%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    line-height: 1;
+}
+
+.kn-ats-value {
+    font-size: 2rem;
+    font-weight: 800;
+    color: var(--kn-text);
+}
+
+.kn-ats-label-sm {
+    font-size: 0.8rem;
+    color: #888;
+    margin-top: 2px;
+}
+
+/* Checklist */
+.kn-ats-feedback {
+    flex: 1;
+}
+
+.kn-ats-suggestions {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.kn-ats-suggestions li {
+    font-size: 0.9rem;
+    color: var(--kn-text);
+    padding: 6px 0;
+    border-bottom: 1px solid #f5f5f5;
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+}
+
+.kn-ats-suggestions li::before {
+    content: "○";
+    /* Empty circle for todo */
+    color: #ccc;
+    font-weight: bold;
+    margin-top: 2px;
+}
+
+.kn-ats-suggestions li:last-child {
+    border-bottom: none;
+}
+
+
+/* ——— Resume Sheet ——— */
+.kn-resume-sheet {
+    background: white;
+    width: 210mm;
+    min-height: 297mm;
+    padding: 20mm;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    font-family: var(--font-serif);
+    /* Resumes look better in serif usually */
+    color: #000;
+    font-size: 11pt;
+    line-height: 1.4;
+}
+
+.kn-resume-sheet--full {
+    margin: 0 auto;
+}
+
+/* Resume Content Styles */
+.resume-header {
+    text-align: center;
+    border-bottom: 1px solid #000;
+    padding-bottom: 10px;
+    margin-bottom: 15px;
+}
+
+.resume-name {
+    font-size: 24pt;
+    font-weight: bold;
+    margin: 0 0 5px;
+    text-transform: uppercase;
+}
+
+.resume-contact {
+    font-size: 10pt;
+}
+
+.resume-section {
+    margin-bottom: 15px;
+}
+
+.resume-section-title {
+    font-size: 12pt;
+    font-weight: bold;
+    text-transform: uppercase;
+    border-bottom: 1px solid #ccc;
+    margin: 0 0 8px;
+    padding-bottom: 2px;
+}
+
+.resume-item {
+    margin-bottom: 8px;
+}
+
+.resume-item-header {
+    display: flex;
+    justify-content: space-between;
+    font-weight: bold;
+}
+
+.resume-item-sub {
+    font-style: italic;
+    font-size: 10pt;
+}
+
+.resume-list {
+    margin: 4px 0 0 18px;
+    padding: 0;
+}
+
+/* ——— Buttons ——— */
+.kn-btn {
+    padding: 8px 16px;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    font-weight: 500;
+    text-decoration: none;
+    display: inline-block;
+    font-family: var(--font-sans);
+}
+
+.kn-btn--primary {
+    background: var(--kn-accent);
+    color: white;
+}
+
+.kn-btn--primary:hover {
+    opacity: 0.9;
+}
+
+.kn-btn--secondary {
+    background: white;
+    border: 1px solid #ccc;
+    color: var(--kn-text);
+}
+
+.kn-btn--secondary:hover {
+    background: #f5f5f5;
+}
+
+.kn-btn--lg {
+    padding: 12px 24px;
+    font-size: 1.1rem;
+}
+
+.kn-btn--sm {
+    padding: 4px 8px;
+    font-size: 0.85rem;
+}
+
+/* ——— Proof ——— */
+.kn-container--narrow {
+    max-width: 600px;
+    margin: 0 auto;
+    padding: var(--sp-5) var(--sp-3);
+}
+
+.kn-card {
+    background: var(--kn-surface);
+    padding: var(--sp-5);
+    border-radius: 8px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+}
+
+.kn-form-group {
+    margin-bottom: var(--sp-3);
+}
+
+.kn-label {
+    display: block;
+    margin-bottom: var(--sp-1);
+    font-weight: 500;
+}
+
+/* ——— Tag Inputs ——— */
+.kn-tag-container {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    padding: 6px;
+    border: 1px solid rgba(0, 0, 0, 0.1);
+    border-radius: 4px;
+    background: white;
+    min-height: 48px;
+}
+
+.kn-tag-container:focus-within {
+    border-color: var(--kn-accent);
+    outline: 1px solid var(--kn-accent);
+}
+
+.kn-tag {
+    background: #e3f2fd;
+    color: #0d47a1;
+    padding: 4px 8px;
+    border-radius: 16px;
+    font-size: 0.85rem;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    user-select: none;
+}
+
+.kn-tag-remove {
+    cursor: pointer;
+    font-weight: bold;
+    color: #0d47a1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+}
+
+.kn-tag-remove:hover {
+    background: rgba(0, 0, 0, 0.1);
+}
+
+.kn-tag-input {
+    border: none !important;
+    outline: none !important;
+    flex: 1;
+    min-width: 120px;
+    padding: 4px !important;
+    margin: 0 !important;
+    background: transparent;
+}
+
+.kn-tag-input:focus {
+    box-shadow: none !important;
+}
+
+.kn-count {
+    font-weight: normal;
+    color: #666;
+    font-size: 0.85rem;
+    margin-left: 4px;
+}
+
+/* ——— Project Cards ——— */
+.kn-project-card {
+    border: 1px solid #eee;
+    border-radius: 4px;
+    background: #fafafa;
+    margin-bottom: var(--sp-2);
+    overflow: hidden;
+}
+
+.kn-project-header {
+    background: #f0f0f0;
+    padding: 10px 15px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    cursor: pointer;
+    font-weight: 500;
+}
+
+.kn-project-header:hover {
+    background: #e0e0e0;
+}
+
+.kn-project-body {
+    padding: 15px;
+    display: none;
+    background: white;
+}
+
+.kn-project-body.open {
+    display: block;
+}
+
+.kn-char-count {
+    text-align: right;
+    font-size: 0.75rem;
+    color: #888;
+    margin-top: 4px;
+}
+
+
+/* ——— Config Panel (Preview Top) ——— */
+.kn-preview-controls {
+    background: white;
+    padding: 20px;
+    border-bottom: 1px solid rgba(0, 0, 0, 0.1);
+    margin-bottom: 20px;
+}
+
+.kn-control-group {
+    margin-bottom: 15px;
+}
+
+/* Template Picker */
+.kn-template-picker {
+    display: flex;
+    gap: 15px;
+    margin-top: 8px;
+}
+
+.kn-template-option {
+    cursor: pointer;
+    text-align: center;
+    opacity: 0.7;
+    transition: all 0.2s;
+}
+
+.kn-template-option:hover,
+.kn-template-option.active {
+    opacity: 1;
+}
+
+.kn-template-thumb {
+    width: 80px;
+    height: 100px;
+    border: 2px solid rgba(0, 0, 0, 0.1);
+    border-radius: 4px;
+    margin-bottom: 5px;
+    background-color: #fff;
+    position: relative;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+}
+
+.kn-template-option.active .kn-template-thumb {
+    border-color: var(--accent-color, #2e7d32);
+    box-shadow: 0 0 0 2px rgba(46, 125, 50, 0.2);
+}
+
+/* Thumb Visuals */
+.kn-thumb-classic {
+    background: linear-gradient(to bottom, #ddd 10%, transparent 10%) no-repeat;
+    background-size: 100% 1px;
+}
+
+.kn-thumb-classic::after {
+    content: "";
+    display: block;
+    width: 60%;
+    height: 2px;
+    background: #333;
+    margin: 10px auto;
+}
+
+.kn-thumb-modern {
+    background: linear-gradient(to right, #eee 30%, transparent 30%);
+}
+
+.kn-thumb-modern::before {
+    content: "";
+    display: block;
+    width: 30%;
+    height: 100%;
+    background: var(--accent-color, #2e7d32);
+    opacity: 0.2;
+}
+
+.kn-thumb-minimal {
+    padding: 10px;
+}
+
+.kn-thumb-minimal::before {
+    content: "";
+    display: block;
+    width: 40%;
+    height: 2px;
+    background: #333;
+}
+
+/* Color Picker */
+.kn-color-picker {
+    display: flex;
+    gap: 10px;
+    margin-top: 8px;
+}
+
+.kn-color-swatch {
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    border: 2px solid transparent;
+    cursor: pointer;
+    transition: transform 0.2s;
+}
+
+.kn-color-swatch:hover {
+    transform: scale(1.1);
+}
+
+.kn-color-swatch.active {
+    border-color: #333;
+    transform: scale(1.1);
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+}
+
+/* ——— Templates ——— */
+
+/* Classic (Default) */
+.kn-template-classic .resume-header {
+    text-align: center;
+    border-bottom: 2px solid var(--accent-color, #2e7d32);
+    padding-bottom: 15px;
+    margin-bottom: 20px;
+}
+
+.kn-template-classic .resume-name {
+    font-family: var(--font-serif);
+    color: var(--accent-color, #2e7d32);
+}
+
+.kn-template-classic .resume-section-title {
+    border-bottom: 1px solid #ccc;
+    color: #333;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+/* Modern */
+.kn-template-modern {
+    display: grid;
+    grid-template-columns: 30% 70%;
+    padding: 0;
+    overflow: hidden;
+}
+
+.kn-template-modern .resume-sidebar {
+    background-color: var(--accent-color, #2e7d32);
+    color: white;
+    padding: 30px 20px;
+    height: 100%;
+    min-height: 1000px;
+}
+
+.kn-template-modern .resume-main {
+    padding: 30px 30px;
+    background-color: white;
+}
+
+.kn-template-modern .resume-name {
+    color: white;
+    font-family: var(--font-sans);
+    font-weight: 700;
+    font-size: 28px;
+    line-height: 1.2;
+    margin-bottom: 20px;
+}
+
+.kn-template-modern .resume-contact-block {
+    color: rgba(255, 255, 255, 0.9);
+    display: block;
+    margin-bottom: 5px;
+    font-size: 0.9em;
+}
+
+.kn-template-modern .resume-section-title {
+    color: var(--accent-color, #2e7d32);
+    border-bottom: 2px solid var(--accent-color, #2e7d32);
+    padding-bottom: 5px;
+    font-weight: 700;
+}
+
+.kn-template-modern .resume-sidebar .resume-section-title {
+    color: white;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.3);
+    margin-top: 30px;
+}
+
+.kn-template-modern .resume-item-header span:first-child {
+    font-family: var(--font-sans);
+    font-weight: 600;
+    color: #333;
+}
+
+/* Minimal */
+.kn-template-minimal .resume-header {
+    text-align: left;
+    margin-bottom: 30px;
+}
+
+.kn-template-minimal .resume-name {
+    font-family: var(--font-sans);
+    font-weight: 300;
+    font-size: 36px;
+    color: #000;
+    letter-spacing: -1px;
+}
+
+.kn-template-minimal .resume-section-title {
+    border: none;
+    color: var(--accent-color, #2e7d32);
+    font-size: 14px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    margin-bottom: 15px;
+}
+
+.kn-template-minimal .resume-item {
+    margin-bottom: 20px;
+}
+
+@media print {
+    @page {
+        margin: 0;
+        size: auto;
+    }
+
+    /* ... rest of print styles ... */
+
+    body {
+        background: white;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+    }
+
+    /* Hide UI */
+    .kn-nav,
+    .kn-builder-form,
+    .kn-preview-controls,
+    .kn-ats-panel,
+    .kn-btn {
+        display: none !important;
+    }
+
+    /* Reset Layout */
+    .kn-app,
+    .kn-main,
+    .kn-page,
+    .kn-builder-grid {
+        display: block !important;
+        height: auto !important;
+        overflow: visible !important;
+    }
+
+    /* Resume Sheet Optimization */
+    .kn-resume-sheet {
+        margin: 0 !important;
+        border: none !important;
+        box-shadow: none !important;
+        width: 100% !important;
+        max-width: 100% !important;
+        padding: 40px !important;
+        /* Fixed padding for print */
+        page-break-after: auto;
+    }
+
+    /* Prevent Element Breaks */
+    .resume-item,
+    .resume-section-title,
+    .resume-header {
+        page-break-inside: avoid;
+    }
+
+    .resume-section {
+        page-break-inside: auto;
+    }
+
+    /* Links */
+    a {
+        text-decoration: none !important;
+        color: #000 !important;
+    }
+}
+
+/* ——— Proof Page Styles ——— */
+.kn-container--narrow {
+    max-width: 600px;
+    margin: 0 auto;
+    padding: 0 var(--sp-3);
+    width: 100%;
+}
+
+.kn-card--proof {
+    background: white;
+    padding: var(--sp-5);
+    border-radius: 8px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+    border: 1px solid rgba(0, 0, 0, 0.02);
+}
+
+.kn-proof-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.kn-proof-list li {
+    padding: 16px 0;
+    border-bottom: 1px solid #f0f0f0;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 1rem;
+    color: var(--kn-text);
+}
+
+.kn-proof-list li:last-child {
+    border-bottom: none;
+}
+
+.kn-proof-list li.completed {
+    color: var(--kn-accent);
+    font-weight: 500;
+}
+
+.kn-checklist {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.kn-checklist li {
+    padding: 12px 0;
+    border-bottom: 1px solid #f9f9f9;
+    display: flex;
+    align-items: flex-start;
+    gap: 16px;
+    transition: background-color 0.2s;
+}
+
+.kn-checklist li:hover {
+    background-color: rgba(0, 0, 0, 0.01);
+}
+
+.kn-checklist label {
+    cursor: pointer;
+    font-size: 1rem;
+    line-height: 1.5;
+    user-select: none;
+    color: #333;
+}
+
+.kn-checklist input[type="checkbox"] {
+    margin-top: 5px;
+    cursor: pointer;
+    width: 18px;
+    height: 18px;
+    accent-color: var(--kn-accent);
+    border-radius: 4px;
+}
+
+.kn-shipped-message {
+    text-align: center;
+    font-family: var(--font-serif);
+    font-size: 1.5rem;
+    color: #2e7d32;
+    margin: 2.5rem 0;
+    padding: 2rem;
+    background: #f1f8e9;
+    border-radius: 8px;
+    border: 1px solid #c8e6c9;
+    animation: fadeIn 0.8s ease-out;
+    box-shadow: 0 4px 6px rgba(46, 125, 50, 0.1);
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}

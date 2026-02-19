@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Resume Builder | KodNest Premium</title>
+    <link rel="stylesheet" href="ai-resume-builder.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Georgia&display=swap"
+        rel="stylesheet">
+</head>
+
+<body>
+    <div class="kn-app">
+        <!-- Navigation -->
+        <nav class="kn-nav">
+            <div class="kn-nav__brand">KodNest Premium</div>
+            <div class="kn-nav__links">
+                <a href="#/" class="kn-nav__link" data-route="home">Home</a>
+                <a href="#/builder" class="kn-nav__link" data-route="builder">Builder</a>
+                <a href="#/preview" class="kn-nav__link" data-route="preview">Preview</a>
+                <a href="#/proof" class="kn-nav__link" data-route="proof">Proof</a>
+            </div>
+        </nav>
+
+        <!-- Main Content Area -->
+        <main class="kn-main">
+            <!-- 1. Home Page -->
+            <section id="page-home" class="kn-page kn-page--landing">
+                <div class="kn-hero">
+                    <h1 class="kn-hero__headline">Build Your Premium Resume</h1>
+                    <p class="kn-hero__subtext">AI-powered, ATS-friendly, and designed for top-tier tech jobs.</p>
+                    <a href="#/builder" class="kn-btn kn-btn--primary kn-btn--lg">Start Building</a>
+                    <button id="btn-load-sample" class="kn-btn kn-btn--secondary" style="margin-top: 10px;">Load Sample
+                        Data</button>
+                </div>
+            </section>
+
+            <!-- 2. Builder Page (Split View) -->
+            <section id="page-builder" class="kn-page kn-page--builder" hidden>
+                <div class="kn-builder-grid">
+                    <!-- Left: Form -->
+                    <div class="kn-builder-form">
+                        <header class="kn-builder-header">
+                            <h2 class="kn-heading-2">Resume Details</h2>
+                        </header>
+
+                        <!-- Personal Info -->
+                        <div class="kn-section">
+                            <h3 class="kn-heading-3">Personal Information</h3>
+                            <div class="kn-form-row">
+                                <input type="text" class="kn-input" id="input-name" placeholder="Full Name">
+                                <input type="email" class="kn-input" id="input-email" placeholder="Email">
+                            </div>
+                            <div class="kn-form-row">
+                                <input type="text" class="kn-input" id="input-phone" placeholder="Phone">
+                                <input type="text" class="kn-input" id="input-location" placeholder="Location">
+                            </div>
+                            <div class="kn-form-row">
+                                <input type="text" class="kn-input" id="input-linkedin" placeholder="LinkedIn URL">
+                                <input type="text" class="kn-input" id="input-github" placeholder="GitHub URL">
+                                <input type="text" class="kn-input" id="input-portfolio" placeholder="Portfolio URL">
+                            </div>
+                        </div>
+
+                        <!-- Summary -->
+                        <div class="kn-section">
+                            <h3 class="kn-heading-3">Professional Summary</h3>
+                            <textarea class="kn-textarea" id="input-summary" rows="4"
+                                placeholder="Write a deeper professional summary..."></textarea>
+                        </div>
+
+                        <!-- Skills -->
+                        <div class="kn-section">
+                            <div class="kn-section-header">
+                                <h3 class="kn-heading-3">Skills</h3>
+                                <button type="button" class="kn-btn kn-btn--secondary kn-btn--sm"
+                                    id="btn-suggest-skills">✨ Suggest Skills</button>
+                            </div>
+
+                            <div class="kn-form-group">
+                                <label class="kn-label">Technical Skills <span class="kn-count"
+                                        id="count-technical">(0)</span></label>
+                                <div class="kn-tag-container" id="tag-container-technical">
+                                    <input type="text" class="kn-tag-input" id="input-skill-technical"
+                                        placeholder="Add & Enter">
+                                </div>
+                            </div>
+
+                            <div class="kn-form-group">
+                                <label class="kn-label">Soft Skills <span class="kn-count"
+                                        id="count-soft">(0)</span></label>
+                                <div class="kn-tag-container" id="tag-container-soft">
+                                    <input type="text" class="kn-tag-input" id="input-skill-soft"
+                                        placeholder="Add & Enter">
+                                </div>
+                            </div>
+
+                            <div class="kn-form-group">
+                                <label class="kn-label">Tools & Frameworks <span class="kn-count"
+                                        id="count-tools">(0)</span></label>
+                                <div class="kn-tag-container" id="tag-container-tools">
+                                    <input type="text" class="kn-tag-input" id="input-skill-tools"
+                                        placeholder="Add & Enter">
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Experience -->
+                        <div class="kn-section">
+                            <div class="kn-section-header">
+                                <h3 class="kn-heading-3">Experience</h3>
+                                <button type="button" class="kn-btn kn-btn--secondary kn-btn--sm" id="btn-add-exp">+
+                                    Add</button>
+                            </div>
+                            <div id="experience-list"></div>
+                        </div>
+
+                        <!-- Projects -->
+                        <div class="kn-section">
+                            <div class="kn-section-header">
+                                <h3 class="kn-heading-3">Projects</h3>
+                                <button type="button" class="kn-btn kn-btn--secondary kn-btn--sm" id="btn-add-proj">+
+                                    Add</button>
+                            </div>
+                            <div id="projects-list"></div>
+                        </div>
+
+                        <!-- Education -->
+                        <div class="kn-section">
+                            <div class="kn-section-header">
+                                <h3 class="kn-heading-3">Education</h3>
+                                <button type="button" class="kn-btn kn-btn--secondary kn-btn--sm" id="btn-add-edu">+
+                                    Add</button>
+                            </div>
+                            <div id="education-list"></div>
+                        </div>
+                    </div>
+
+                    <!-- Right: Live Preview -->
+                    <div class="kn-builder-preview">
+                        <div id="resume-preview" class="kn-resume-sheet">
+                            <!-- Preview Content will be injected here -->
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 3. Preview (Full Page) -->
+            <section id="page-preview" class="kn-page kn-page--preview" hidden>
+                <div class="kn-preview-controls">
+                    <h2 class="kn-heading-2">Customize & Export</h2>
+
+                    <!-- Template Picker -->
+                    <div class="kn-control-group">
+                        <label class="kn-label">Choose Template</label>
+                        <div class="kn-template-picker">
+                            <div class="kn-template-option active" data-template="classic">
+                                <div class="kn-template-thumb kn-thumb-classic"></div>
+                                <span>Classic</span>
+                            </div>
+                            <div class="kn-template-option" data-template="modern">
+                                <div class="kn-template-thumb kn-thumb-modern"></div>
+                                <span>Modern</span>
+                            </div>
+                            <div class="kn-template-option" data-template="minimal">
+                                <div class="kn-template-thumb kn-thumb-minimal"></div>
+                                <span>Minimal</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Color Picker -->
+                    <div class="kn-control-group">
+                        <label class="kn-label">Accent Color</label>
+                        <div class="kn-color-picker">
+                            <button class="kn-color-swatch active" data-color="#2e7d32"
+                                style="background-color: #2e7d32;" title="Forest (Default)"></button>
+                            <button class="kn-color-swatch" data-color="#00695c" style="background-color: #00695c;"
+                                title="Teal"></button>
+                            <button class="kn-color-swatch" data-color="#1565c0" style="background-color: #1565c0;"
+                                title="Navy"></button>
+                            <button class="kn-color-swatch" data-color="#ad1457" style="background-color: #ad1457;"
+                                title="Burgundy"></button>
+                            <button class="kn-color-swatch" data-color="#37474f" style="background-color: #37474f;"
+                                title="Charcoal"></button>
+                        </div>
+                    </div>
+
+                    <!-- ATS Score Panel -->
+                    <section class="kn-ats-panel">
+                        <div class="kn-ats-header">
+                            <h2 class="kn-heading-2">ATS Resume Score</h2>
+                            <span class="kn-ats-status" id="ats-score-status">Calculating...</span>
+                        </div>
+
+                        <div class="kn-ats-grid">
+                            <!-- Circular Progress -->
+                            <div class="kn-ats-chart">
+                                <div class="kn-circular-progress" id="ats-circle"
+                                    style="background: conic-gradient(#ccc 0deg, #ccc 360deg);">
+                                    <div class="kn-circle-inner">
+                                        <span class="kn-ats-value" id="ats-score-value">0</span>
+                                        <span class="kn-ats-label-sm">/100</span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Suggestions -->
+                            <div class="kn-ats-feedback">
+                                <h3 class="kn-heading-3">Improvement Checklist</h3>
+                                <ul class="kn-ats-suggestions" id="ats-suggestions">
+                                    <li>Add your professional experience</li>
+                                    <li>Include at least 5 key skills</li>
+                                    <li>Write a powerful summary</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </section>
+
+                    <div class="kn-actions">
+                        <button type="button" class="kn-btn kn-btn--secondary" id="btn-copy-text">Copy Text</button>
+                        <button type="button" class="kn-btn kn-btn--primary" id="btn-download-pdf">Download PDF</button>
+                    </div>
+                </div>
+                <!-- Full Preview Sheet -->
+                <div id="resume-preview-full" class="kn-resume-sheet kn-resume-sheet--full">
+                </div>
+            </section>
+
+            <!-- 4. Proof of Work Pages -->
+            <section id="page-proof" class="kn-page kn-page--proof" hidden>
+                <div class="kn-container--narrow">
+                    <h2 class="kn-heading-2">Ship It! 🚀</h2>
+                    <p class="kn-hero__subtext">Submit your proof of work.</p>
+
+                    <div class="kn-card kn-card--proof">
+                        <h3 class="kn-heading-3">1. Build Steps Status</h3>
+                        <ul class="kn-proof-list" id="proof-step-list">
+                            <!-- Filled by JS -->
+                        </ul>
+                    </div>
+
+                    <div class="kn-card kn-card--proof" style="margin-top: 2rem;">
+                        <h3 class="kn-heading-3">2. Project Artifacts</h3>
+                        <div class="kn-form-group">
+                            <label class="kn-label">Lovable Project URL</label>
+                            <input type="text" class="kn-input" id="proof-lovable" placeholder="https://lov.able/...">
+                        </div>
+                        <div class="kn-form-group">
+                            <label class="kn-label">GitHub Repository</label>
+                            <input type="text" class="kn-input" id="proof-github" placeholder="https://github.com/...">
+                        </div>
+                        <div class="kn-form-group">
+                            <label class="kn-label">Deployed App URL</label>
+                            <input type="text" class="kn-input" id="proof-deploy" placeholder="https://...">
+                        </div>
+                    </div>
+
+                    <div class="kn-card kn-card--proof" style="margin-top: 2rem;">
+                        <h3 class="kn-heading-3">3. Final Verification Checklist</h3>
+                        <p class="kn-label" style="font-weight:normal; margin-bottom:1rem;">Manually verify each item to
+                            unlock shipping.</p>
+                        <ul class="kn-checklist" id="proof-checklist">
+                            <!-- Filled by JS -->
+                        </ul>
+                    </div>
+
+                    <div id="shipped-message" class="kn-shipped-message" hidden>
+                        Project 3 Shipped Successfully.
+                    </div>
+
+                    <div style="margin-top: 2rem; text-align: right;">
+                        <button class="kn-btn kn-btn--primary kn-btn--lg" id="btn-copy-proof">Copy Final
+                            Submission</button>
+                    </div>
+                </div>
+            </section>
+
+        </main>
+    </div>
+
+    <!-- Main Logic -->
+    <script src="ai-resume-builder.js"></script>
+</body>
+
+</html>

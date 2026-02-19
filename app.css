@@ -1,0 +1,406 @@
+/* AI Resume Builder - Build Track Styles */
+
+:root {
+  /* ——— Palette (Max 4 Colors) ——— */
+  --kn-bg: #F7F6F3;
+  /* Off-white */
+  --kn-surface: #FFFFFF;
+  /* Pure white */
+  --kn-text: #111111;
+  /* Almost black */
+  --kn-accent: #8B0000;
+  /* Deep Red */
+
+  /* ——— Spacing Scale (8px) ——— */
+  --sp-1: 8px;
+  --sp-2: 16px;
+  --sp-3: 24px;
+  --sp-5: 40px;
+  --sp-8: 64px;
+
+  /* ——— Typography ——— */
+  --font-serif: 'Georgia', serif;
+  --font-sans: system-ui, -apple-system, sans-serif;
+}
+
+/* ——— Layout Overrides ——— */
+.kn-app {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  background-color: var(--kn-bg);
+  color: var(--kn-text);
+  font-family: var(--font-sans);
+}
+
+.kn-main {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+/* ——— Top Bar ——— */
+.kn-topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 var(--sp-3);
+  height: 64px;
+  background: var(--kn-surface);
+  border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+  /* Subtle border keeping within color limits */
+  flex-shrink: 0;
+}
+
+.kn-topbar__project {
+  font-family: var(--font-serif);
+  font-weight: 600;
+  font-size: 1.25rem;
+  color: var(--kn-text);
+}
+
+.kn-topbar__progress {
+  font-family: var(--font-sans);
+  font-size: 0.9rem;
+  color: var(--kn-text);
+  opacity: 0.7;
+}
+
+/* ——— Context Header ——— */
+.kn-context-header {
+  padding: var(--sp-5) var(--sp-5) var(--sp-3);
+  background: var(--kn-bg);
+  flex-shrink: 0;
+}
+
+.kn-context-header__headline {
+  font-family: var(--font-serif);
+  font-size: 2.5rem;
+  /* Generous sizing */
+  margin: 0 0 var(--sp-2);
+  color: var(--kn-text);
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+}
+
+.kn-context-header__subtext {
+  font-size: 1.1rem;
+  color: var(--kn-text);
+  opacity: 0.8;
+  margin: 0;
+  max-width: 640px;
+  line-height: 1.5;
+}
+
+/* ——— Workspace (Split View) ——— */
+.kn-workspace-row {
+  display: flex;
+  flex: 1;
+  overflow: hidden;
+  border-top: 1px solid rgba(0, 0, 0, 0.05);
+}
+
+.kn-workspace {
+  flex: 7;
+  background: #F0F0ED;
+  /* Slightly darker than bg for contrast, technically a 5th shade but derivative */
+  padding: var(--sp-5);
+  overflow-y: auto;
+  border-right: 1px solid rgba(0, 0, 0, 0.05);
+}
+
+.kn-panel {
+  flex: 3;
+  background: var(--kn-surface);
+  padding: var(--sp-3);
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-3);
+}
+
+/* ——— Components ——— */
+.kn-card {
+  background: var(--kn-surface);
+  border: 1px solid rgba(0, 0, 0, 0.05);
+  border-radius: 4px;
+  /* Sharper corners */
+  padding: var(--sp-5);
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.03);
+}
+
+.kn-prompt-box {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-1);
+  flex: 1;
+  min-height: 200px;
+}
+
+.kn-prompt-box__content {
+  flex: 1;
+  width: 100%;
+  padding: var(--sp-2);
+  font-family: 'Courier New', monospace;
+  font-size: 0.9rem;
+  border: 1px solid rgba(0, 0, 0, 0.1);
+  border-radius: 2px;
+  background: #FAFAFA;
+  resize: none;
+  color: var(--kn-text);
+  line-height: 1.5;
+}
+
+.kn-prompt-box__content:focus {
+  outline: 1px solid var(--kn-accent);
+  background: var(--kn-surface);
+}
+
+.kn-panel-section__title {
+  font-family: var(--font-serif);
+  font-size: 1.25rem;
+  font-weight: 600;
+  margin: 0 0 var(--sp-1);
+  color: var(--kn-text);
+}
+
+.kn-panel-section__body {
+  color: var(--kn-text);
+  opacity: 0.7;
+  font-size: 0.95rem;
+  margin: 0;
+}
+
+.kn-panel-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sp-1);
+}
+
+/* ——— Buttons ——— */
+.kn-btn {
+  padding: var(--sp-1) var(--sp-2);
+  border-radius: 2px;
+  font-size: 0.9rem;
+  font-weight: 500;
+  cursor: pointer;
+  border: 1px solid transparent;
+  transition: all 0.2s;
+  text-decoration: none;
+  display: inline-block;
+  text-align: center;
+  font-family: var(--font-sans);
+}
+
+.kn-btn--primary {
+  background: var(--kn-accent);
+  color: var(--kn-surface);
+  border-color: var(--kn-accent);
+}
+
+.kn-btn--primary:hover {
+  opacity: 0.9;
+}
+
+.kn-btn--primary:disabled {
+  background: #ccc;
+  border-color: #ccc;
+  cursor: not-allowed;
+}
+
+.kn-btn--secondary {
+  background: var(--kn-surface);
+  color: var(--kn-text);
+  border-color: rgba(0, 0, 0, 0.15);
+}
+
+.kn-btn--secondary:hover {
+  background: var(--kn-bg);
+}
+
+.kn-btn--secondary:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* Status Colors (essential for functionality, minimal use) */
+.kn-btn--success {
+  background: transparent;
+  color: #2e7d32;
+  border-color: #2e7d32;
+}
+
+.kn-btn--success:hover {
+  background: rgba(46, 125, 50, 0.05);
+}
+
+.kn-btn--danger {
+  background: transparent;
+  color: #c62828;
+  border-color: #c62828;
+}
+
+.kn-btn--danger:hover {
+  background: rgba(198, 40, 40, 0.05);
+}
+
+/* ——— Artifact Input ——— */
+.kn-artifact-input-container {
+  padding: var(--sp-2);
+  background: var(--kn-bg);
+  border: 1px solid rgba(0, 0, 0, 0.05);
+  border-radius: 2px;
+  margin-top: var(--sp-2);
+}
+
+.kn-input {
+  width: 100%;
+  padding: var(--sp-1);
+  border: 1px solid rgba(0, 0, 0, 0.15);
+  border-radius: 2px;
+  margin-bottom: var(--sp-1);
+  font-family: var(--font-sans);
+}
+
+.kn-input:focus {
+  outline: 1px solid var(--kn-accent);
+  border-color: var(--kn-accent);
+}
+
+.kn-step-nav {
+  display: flex;
+  gap: var(--sp-1);
+  margin-top: auto;
+  padding-top: var(--sp-3);
+}
+
+.kn-step-nav .kn-btn {
+  flex: 1;
+}
+
+/* ——— Proof ——— */
+.kn-page-proof {
+  position: fixed;
+  top: 65px;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: var(--kn-bg);
+  z-index: 10;
+  overflow-y: auto;
+  padding: var(--sp-5);
+}
+
+.kn-proof-list li {
+  padding: var(--sp-2) 0;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+  display: flex;
+  justify-content: space-between;
+}
+
+.kn-proof-list li.completed {
+  color: var(--kn-accent);
+  font-weight: 500;
+}
+
+/* ——— Footer ——— */
+.kn-proof-footer {
+  background: var(--kn-surface);
+  padding: var(--sp-2) var(--sp-3);
+  border-top: 1px solid rgba(0, 0, 0, 0.05);
+  display: flex;
+  justify-content: flex-end;
+}
+
+.kn-proof-footer__label {
+  margin-right: var(--sp-1);
+  opacity: 0.7;
+}
+
+.kn-proof-footer__status {
+  font-weight: 600;
+  color: var(--kn-accent);
+}
+
+.kn-divider {
+  border: 0;
+  border-top: 1px solid rgba(0, 0, 0, 0.05);
+  margin: var(--sp-3) 0;
+}
+
+/* Badges */
+.kn-badge {
+  padding: 4px 8px;
+  border-radius: 4px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.kn-badge--in-progress {
+  background: rgba(139, 0, 0, 0.1);
+  color: var(--kn-accent);
+}
+
+.kn-badge--success {
+  background: rgba(46, 125, 50, 0.1);
+  color: #2e7d32;
+}
+
+.kn-badge--neutral {
+  background: rgba(0, 0, 0, 0.05);
+  color: var(--kn-text);
+}
+
+/* ——— Checklist ——— */
+.kn-checklist li {
+  padding: 8px 0;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.kn-checklist label {
+  cursor: pointer;
+  font-size: 0.95rem;
+  line-height: 1.4;
+  user-select: none;
+}
+
+.kn-checklist input[type="checkbox"] {
+  margin-top: 4px;
+  cursor: pointer;
+  width: 16px;
+  height: 16px;
+  accent-color: var(--kn-accent);
+}
+
+/* ——— Shipped Message ——— */
+.kn-shipped-message {
+  text-align: center;
+  font-family: var(--font-serif);
+  font-size: 1.5rem;
+  color: #2e7d32;
+  /* Premium Green */
+  margin: 2rem 0;
+  padding: 1.5rem;
+  background: rgba(46, 125, 50, 0.05);
+  border-radius: 4px;
+  border: 1px solid rgba(46, 125, 50, 0.2);
+  animation: fadeIn 0.8s ease-out;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}

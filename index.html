@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Resume Builder — Build Track</title>
+    <link rel="stylesheet" href="../kodnest-design-system/index.css">
+    <link rel="stylesheet" href="app.css">
+</head>
+
+<body>
+    <div class="kn-app">
+        <!-- Top Bar -->
+        <header class="kn-topbar">
+            <div class="kn-topbar__left">
+                <span class="kn-topbar__project">AI Resume Builder</span>
+            </div>
+            <div class="kn-topbar__center">
+                <span class="kn-topbar__progress" id="step-indicator">Project 3 — Step 1 of 8</span>
+            </div>
+            <div class="kn-topbar__right">
+                <span class="kn-badge kn-badge--in-progress" id="status-badge">In Progress</span>
+            </div>
+        </header>
+
+        <main class="kn-main">
+            <!-- Context Header (Dynamic) -->
+            <section class="kn-context-header" id="context-header">
+                <h1 class="kn-context-header__headline" id="step-title">Problem Statement</h1>
+                <p class="kn-context-header__subtext" id="step-desc">Define the core problem this AI Resume Builder
+                    solves.</p>
+            </section>
+
+            <!-- Split Workspace -->
+            <div class="kn-workspace-row" id="workspace-row">
+                <!-- Main Workspace (70%) -->
+                <div class="kn-workspace" id="main-workspace">
+                    <div class="kn-card">
+                        <div class="kn-card__body" id="workspace-content">
+                            <!-- Step specific content injected via JS -->
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Secondary Build Panel (30%) -->
+                <aside class="kn-panel">
+                    <div class="kn-panel-section">
+                        <h3 class="kn-panel-section__title">Build Actions</h3>
+                        <p class="kn-panel-section__body">Follow these steps to build this part.</p>
+                    </div>
+
+                    <div class="kn-prompt-box">
+                        <label class="kn-label" for="prompt-text">Copy This Into Lovable</label>
+                        <textarea class="kn-prompt-box__content" id="prompt-text" readonly></textarea>
+                    </div>
+
+                    <div class="kn-panel-actions">
+                        <button type="button" class="kn-btn kn-btn--secondary" id="btn-copy">Copy</button>
+                        <a href="https://lovable.dev/" target="_blank" class="kn-btn kn-btn--primary">Build in
+                            Lovable</a>
+                    </div>
+
+                    <hr class="kn-divider">
+
+                    <div class="kn-panel-section">
+                        <h3 class="kn-panel-section__title">Verification</h3>
+                    </div>
+
+                    <div class="kn-panel-actions kn-panel-actions--verif">
+                        <button type="button" class="kn-btn kn-btn--success" id="btn-worked">It Worked</button>
+                        <button type="button" class="kn-btn kn-btn--danger" id="btn-error">Error</button>
+                        <button type="button" class="kn-btn kn-btn--secondary" id="btn-screenshot">Add
+                            Screenshot</button>
+                    </div>
+
+                    <div class="kn-artifact-input-container" id="artifact-container" hidden>
+                        <label class="kn-label" for="artifact-input">Past Screenshot/Artifact URL to Proceed</label>
+                        <input type="text" class="kn-input" id="artifact-input"
+                            placeholder="Paste screenshot URL or text artifact here...">
+                        <button type="button" class="kn-btn kn-btn--primary kn-btn--sm" id="btn-save-artifact">Save
+                            Artifact</button>
+                    </div>
+
+                    <div class="kn-step-nav">
+                        <button type="button" class="kn-btn kn-btn--secondary" id="btn-prev" disabled>Previous</button>
+                        <button type="button" class="kn-btn kn-btn--primary" id="btn-next" disabled>Next Step</button>
+                    </div>
+                </aside>
+            </div>
+
+            <!-- Proof Page Container (Hidden by default, toggled via route) -->
+            <div id="proof-page" class="kn-page-proof" hidden>
+                <div class="kn-container" style="max-width: 800px; margin: 0 auto; padding: 2rem;">
+                    <h1 class="kn-heading-1">Final Proof & Submission</h1>
+                    <p class="kn-subtext">Verify all steps and submit your project.</p>
+
+                    <div class="kn-card kn-card--proof" style="margin-bottom: 2rem; padding: 1.5rem;">
+                        <h3 class="kn-card__title">Step Completion Status</h3>
+                        <ul class="kn-proof-list" id="proof-step-list" style="list-style: none; padding: 0;">
+                            <!-- Generated by JS -->
+                        </ul>
+                    </div>
+
+                    <div class="kn-card kn-card--proof" style="margin-bottom: 2rem; padding: 1.5rem;">
+                        <h3 class="kn-card__title">Project Artifacts</h3>
+                        <div class="kn-form-group" style="margin-bottom: 1rem;">
+                            <label class="kn-label" style="display:block; margin-bottom: 0.5rem;">Lovable Project
+                                Link</label>
+                            <input type="url" class="kn-input" id="proof-lovable-link"
+                                placeholder="https://lovable.dev/..." style="width: 100%; padding: 0.5rem;">
+                        </div>
+                        <div class="kn-form-group" style="margin-bottom: 1rem;">
+                            <label class="kn-label" style="display:block; margin-bottom: 0.5rem;">GitHub Repository
+                                Link</label>
+                            <input type="url" class="kn-input" id="proof-github-link"
+                                placeholder="https://github.com/..." style="width: 100%; padding: 0.5rem;">
+                        </div>
+                        <div class="kn-form-group" style="margin-bottom: 1rem;">
+                            <label class="kn-label" style="display:block; margin-bottom: 0.5rem;">Deployed URL</label>
+                            <input type="url" class="kn-input" id="proof-deploy-link" placeholder="https://..."
+                                style="width: 100%; padding: 0.5rem;">
+                        </div>
+                    </div>
+
+                    <!-- Checklist Section -->
+                    <div class="kn-card kn-card--proof" style="margin-bottom: 2rem; padding: 1.5rem;">
+                        <h3 class="kn-card__title">Final Verification Checklist</h3>
+                        <p class="kn-subtext" style="margin-bottom: 1rem;">Manually verify each item to unlock shipping.
+                        </p>
+                        <ul class="kn-checklist" id="proof-checklist" style="list-style: none; padding: 0;">
+                            <!-- Generated by JS -->
+                        </ul>
+                    </div>
+
+                    <!-- Success Message (Hidden by default) -->
+                    <div id="shipped-message" class="kn-shipped-message" hidden>
+                        Project 3 Shipped Successfully.
+                    </div>
+
+                    <div class="kn-proof-actions">
+                        <button type="button" class="kn-btn kn-btn--primary kn-btn--lg" id="btn-copy-submission">Copy
+                            Final Submission</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Footer -->
+            <footer class="kn-proof-footer" id="main-footer"
+                style="margin-top: auto; padding: 1rem; border-top: 1px solid #ddd;">
+                <div class="kn-proof-footer__content">
+                    <span class="kn-proof-footer__label">Proof Status:</span>
+                    <span class="kn-proof-footer__status" id="footer-status">0/8 Steps Completed</span>
+                </div>
+            </footer>
+        </main>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+
+</html>
